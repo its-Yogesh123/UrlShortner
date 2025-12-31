@@ -1,0 +1,56 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <h1>Hello welcome from EJS </h1>
+   <%# urls.forEach(element =>{ %> 
+        <li> <%#=element.shortId %></li>
+<%# }) %>   
+</body>
+</html> -->
+
+<!-- Creating URL Shortner new -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shortner</title>
+</head>
+<body>
+    <form action="/url" method="post">
+        <label for="">Enter the URL</label>
+        <input type="text" name="URL" placeholder="https://example.com">
+        <button type="submit">Generate shortURL</button>
+    </form>
+    <% if (locals.Id) { %>
+     <p>URL Generated : http://localhost:8000/url/<%= Id %></p>
+    <% } %>
+    <% if (locals.urls) { %>
+        <table>
+            <thead>
+                <th>S. No.</th>
+                <th>shortId</th>
+                <th>URL</th>
+                <th>Click</th>
+            </thead>
+            <tbody>
+                
+                <% urls.forEach((element,index) => { %>
+                    <tr></tr>
+                 <td><%= index+1 %></td>
+                 <td><%= element.shortId %></td>
+                 <td><%= element.redirectURL %></td>
+                 <td><%= element.visitedHistory.length %></td>
+                <% }) %>
+            </tr>
+            </tbody>
+        </table>
+    <% } %>
+</body>
+</html>
